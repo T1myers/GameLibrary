@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Game Library</title>
+    </head>
+    <body>
+        <form method="GET">
+            <input type="Text" name="search" placeholder="Search games..." autofocus>
+            <button type="submit">Search</button>
+            <a href="/add/">
+                <button type="button">Add Game</button>
+            </a>
+        </form>
+        
+        {% for game in games %}
+        {% if game.cover_url %}
+            <img src="{{ game.cover_url}}" alt="{{game.title}}" width="800">
+        {% endif %}
+        <h2>{{ game.title }}</h2>
+        <p>Genre: {{ game.genre }}</p>
+        <p>Size: {{ game.size }} GB</p>
+        <p>Rating: {{ game.rating }}/10</p>
+        {% if game.completion %}
+            <p>Completed</p>
+            {% else %}
+            <p>Not completed</p>
+            {% endif %}
+        <p>Hours played: {{ game.hours_played }}</p>
+        <p>Notes: {{ game.notes }}</p>  
+        <a href="{{ game.steam_link }}">Open on Steam</a>
+        <a href="/edit/{{ game.id }}/">
+            <button type='button'>Edit Game</button>
+        </a>
+        <form method="POST" action="/delete/{{ game.id}}/">
+            {% csrf_token %}
+            <button type="submit">Delete Game</button>
+        </form>
+        {% endfor %}
+
+    </body>
+</html>
