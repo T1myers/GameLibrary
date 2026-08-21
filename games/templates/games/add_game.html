@@ -1,14 +1,32 @@
 <!DOCTYPE html>
 <html>
-    <head>
+    <head> 
         <title>Add Game</title>
+        <style>
+            body {
+                background-image: url("{{ game.background_url }}");
+                background-size: cover;
+                background-color: black;
+            }
+            .edit_card {
+                width: 500px;
+                margin: 50px auto;
+                border: 1px solid #ccc;
+                color: #ccc;
+                padding: 25px;
+                background-color: black;
+                }
+            
+        </style>
     </head>
     <body>
-        <h1>Add a Game</h1>
-        <form method="POST">
-            {%csrf_token %}
-            {{ form.as_p }}
-            <button type="submit">Add Game</button>
-        </form>
+        <div class="edit_card">
+            <h1 style="text-align: center;">Add a Game</h1>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Submit Game</button>
+            </form>
+        </div>
     </body>
 </html>

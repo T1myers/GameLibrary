@@ -10,6 +10,7 @@ class Game(models.Model):
     hours_played = models.IntegerField()
     notes = models.TextField(blank=True)
     cover_url = models.URLField(blank=True)
+    background_url = models.URLField(blank=True, null=True)
 
     def __str__(self):
         return self.title
