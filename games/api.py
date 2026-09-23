@@ -1,31 +1,42 @@
-import os
 import requests
-from dotenv import load_dotenv
 import random
 
-load_dotenv()
-API_KEY = os.getenv('RAWG_API_KEY')
+WORKER_URL = "https://autumn-fog-40e6.dan02fty.workers.dev"
+
+
 def get_cover(title):
     params = {
-        'key': API_KEY,
-        'search': title
+        "search": title
     }
+
     response = requests.get(
-        'https://api.rawg.io/api/games',
+        WORKER_URL,
         params=params
     )
+
     data = response.json()
-    if data['results']:
-        game = data['results'][0]
-        cover =  game.get('background_image','')
+
+    if data.get("results"):
+        game = data["results"][0]
+
+        cover = game.get("background_image", "")
+
         screenshots_response = requests.get(
-            f"https://api.rawg.io/api/games/{game['id']}/screenshots",
-            params={'key': API_KEY}
+            f"{WORKER_URL}/screenshots",
+            params={
+                "game_id": game["id"]
+            }
         )
+
         screenshots_data = screenshots_response.json()
-        if screenshots_data['results']:
-            background = random.choice(screenshots_data['results'])['image']
+
+        if screenshots_data.get("results"):
+            background = random.choice(
+                screenshots_data["results"]
+            )["image"]
         else:
             background = cover
+
         return cover, background
-    return '', ''
+
+    return "", ""
